@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8dce8">
+<title>A Little World for MERI JAAN 🌻</title>
+<style>
+:root{--pink:#f8dce8;--cream:#fff5de;--yellow:#f4c94d;--rose:#dda0b5;--ink:#805765;--deep:#985d72}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(145deg,#fff8f2,#fce7ef 55%,#fff4dc);min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+#app{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;max-width:900px;width:100%;margin:auto}
+.brand{font-size:14px;color:#a66b7d;letter-spacing:.08em}.music{background:#fff9;border:1px solid #edc9d5;border-radius:999px;padding:9px 13px;color:var(--deep)}
+main{width:min(760px,92vw);margin:10px auto 40px;flex:1}
+.panel{background:#fffaf0d9;border:1px solid #f0d5d9;border-radius:28px;padding:clamp(22px,5vw,46px);box-shadow:0 18px 55px #b8788d18;position:relative;overflow:hidden}
+.kicker{text-align:center;color:#c18a4d;letter-spacing:.16em;text-transform:uppercase;font:12px Arial,sans-serif}
+h1,h2{font-weight:normal;text-align:center;color:var(--deep);line-height:1.18}h1{font-size:clamp(34px,7vw,58px);font-style:italic;margin:12px 0}h2{font-size:clamp(27px,5vw,40px);margin:10px 0 18px}
+p{font-size:18px;line-height:1.75;white-space:pre-line}.center{text-align:center}.sun{font-size:46px;text-align:center;margin:5px}.flower{position:absolute;opacity:.16;font-size:70px;pointer-events:none}.f1{top:4px;left:12px}.f2{right:12px;bottom:5px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.primary,.secondary{border-radius:999px;padding:14px 22px;font-weight:bold;transition:transform .2s,box-shadow .2s}
+.primary{background:linear-gradient(135deg,#e7a9bd,#d88da9);color:white;box-shadow:0 8px 20px #d88da955}.secondary{background:#fff4dc;color:#966d37;border:1px solid #efd9a7}
+.primary:hover,.secondary:hover{transform:translateY(-2px);box-shadow:0 10px 22px #b8798d30}
+.note{background:#fff7e9;border:1px dashed #e6c4a2;border-radius:18px;padding:22px;margin:20px 0}
+.note p{font-size:17px}.signature{text-align:right;color:#b27c48;font-style:italic}
+.progress{height:5px;background:#f1dce1;border-radius:9px;overflow:hidden;max-width:760px;width:92vw;margin:0 auto 14px}.bar{height:100%;background:linear-gradient(90deg,#e5a6bb,#efc957);transition:width .35s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.memory{background:#fff;border:1px solid #f0dce0;border-radius:18px;padding:12px;box-shadow:0 7px 20px #a66b7d12}
+.memory img,.memory video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#f9e8eb;display:block}
+.memory .placeholder{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(145deg,#fbe3eb,#fff2d8);display:grid;place-items:center;font-size:40px}
+.memory h3{font-weight:normal;color:var(--deep);font-style:italic;margin:12px 2px 5px}
+.memory p{font-size:15px;line-height:1.55;margin:5px 2px 10px}
+.upload{font:13px Arial,sans-serif;color:#946779;display:block;margin:8px 2px}
+.upload input{width:100%;font-size:12px;margin-top:5px}
+textarea{width:100%;min-height:100px;border:1px solid #edcbd6;border-radius:12px;padding:12px;background:#fffdfb;color:var(--ink);line-height:1.5}
+.video-frame{max-width:520px;margin:18px auto;background:#f9e5eb;border-radius:22px;padding:12px}
+.video-frame video{width:100%;max-height:60vh;border-radius:15px;background:#f1dce1}
+.small{font:13px Arial,sans-serif;color:#a77b84;text-align:center}
+.final-question{font-size:clamp(25px,5vw,39px);line-height:1.45;text-align:center;color:#a66b37}
+#noBtn{position:relative}
+footer{text-align:center;padding:16px;color:#b1848c;font:12px Arial,sans-serif}
+.hidden{display:none!important}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 6s linear forwards;z-index:5}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{border-radius:22px}p{font-size:17px}.top{padding:12px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header class="top"><div class="brand">🌻 A LITTLE WORLD FOR MERI CUTU BABYYYY🌻💗</div><button class="music" id="musicBtn" type="button">♫ Music: off</button></header>
+ <div class="progress"><div class="bar" id="bar" style="width:12.5%"></div></div>
+ <main id="screen"></main>
+ <footer>made with love, sunshine and a little bit of silliness ♡</footer>
+</div>
+<audio id="bgMusic" loop></audio>
+<script>
+const pages = [
+ {title:"Welcome, sunshine",kicker:"A little surprise for you",content:"Hiiiiii, MERI BETIII 💗😭",kind:"welcome"},
+ {title:"One tiny question",kicker:"Before we go any further",content:"Do you love mee?",kind:"love"},
+ {title:"Our little memories",kicker:"Four moments I want to keep close",kind:"photos"},
+ {title:"A little surprise",kicker:"Hehe, you didn't think that was everything?",content:"Wanna Fall in Love With Me More😋 💗?",kind:"gateway"},
+ {title:"Video memory one",kicker:"Remember this little moment?",kind:"video1"},
+ {title:"Video memory two",kicker:"And one more piece of us",kind:"video2"},
+ {title:"A letter from your silly man",kicker:"Read this whenever you need a reminder",kind:"letter"},
+ {title:"My sunshine, one last question",kicker:"The most important question",kind:"final"}
+];
+let current=0;
+// Put your own files in the assets folder using these exact filenames.
+const MEDIA = {
+ photos: ["assets/photo1.jpeg","assets/photo2.jpeg","assets/photo3.jpeg","assets/photo4.jpeg"],
+ videos: ["assets/video1.mp4","assets/video2.mp4"],
+ music: "assets/background.mp3"
+};
+const screen=document.getElementById('screen'),bar=document.getElementById('bar'),audio=document.getElementById('bgMusic');
+const memories=[
+ ["Remember when... 🌻","You used ypu bauni bodmosh power to make me come to north walk kesa girta parta aya tha itni gandi halat main k tum ney ulta he khara kar dia hehe.Or us din sachi coaching sey he tumkop dekh k itna pyaar araha tha na k bashh paglot hua wa tha main matlb itna koi kesey pyaraa ho sakta hai ek sathhh😭😭 😭."],
+ ["Remember when... 💗","We had the most perfect romantic and cutesyyy time togeatherr and It was the last tiem we kisssed btw ittta time ho gaya🥺 Like itttaaa sab kuch dreamy haii yeh meray liye k main poooraa poora dinsirf in photos ko dekh k guzaar deta hoon😭🥺."],
+ ["Remember when... 🎀","HEHE another cutseyy memory of that perfectt romantico momentoo of usss I lovee the wayy we love eachother butt me zaddaaa hehe muwaaahhhh I wantttt you every second and every aspect of my life to be with my on my side as my shoulder to cry on to rely on🥺😭😭💗."],
+ ["Remember when... ☀️","We last held eachothers hand last last time we said perfectlyyyy goodbye to eachother> I love thetime where I last carried your bag played with your smoothhh and silky hairs I literally love every second with you you are my everything MERII JAAAN I cannot erase the moment jidher humari hallat bhi kharab thi likin safe bhi feel kar raahy thay💗😭 ."]
+];
+function nav(n){current=Math.max(0,Math.min(7,n));render()}
+function shell(inner){screen.innerHTML=`<section class="panel"><span class="flower f1">🌻</span><span class="flower f2">♡</span>${inner}</section>`;bar.style.width=((current+1)/8*100)+'%';}
+function btn(label,fn,secondary=false){return `<button class="${secondary?'secondary':'primary'}" onclick="${fn}">${label}</button>`}
+function render(){
+ const p=pages[current]; let s='';
+ if(p.kind==='welcome'){
+ s=`<div class="sun">🌻</div><div class="kicker">${p.kicker}</div><h1>Hiiiiii, MERI BETIII 💗😭</h1><p class="center">Soooo, Here's your dumb Man again I just want you meri jaan 🥺. A tiny world filled with humariii bohot shari memories, a few words from my heart not from fkin dumb brain, and lots of sunflowers because I know merii beti ko bohot pasand hainnn💗.</p>
+ <div class="note"><div class="kicker">a little note for my sunshine</div><p>My sweetyyyy Zooiieee🌻, I hope this little yeh apki smile wapas ley aye jo meri wajah sey chali gayi🥺. I wanted to make you something that feels like humm power couple hainnn lartay hain rotay hain or hamesha sath rehtay hainn😭🌻: a little dumb like me, a little soft like meri pyari betii YOUU😭🌻, full of humaraa  wala love, and filled with the moments that mean so much to me. You make ordinary days feel brighter just by toking to me hehe . I know no relationship is perfect, and we won't always get every moment right, but I never want us to forget the good in each other. I want to keep learning you, laughing with you, listening to you and thora ya thora sa zada naraz ho k apsey hehe kyun k main chota hoon na🥺, and making memories that we'll look back on with the biggest smiles. So take your time, enjoy every little moment of this daaal chawal of usss, Ya humara relation chatpati walay noodles apkay banaye huay😭. You're my favorite sunshine. 🌻</p><div class="signature">Your Forever tang karney wala man ♡</div></div>
+ <h2>Do you want to fall in love with me?</h2><div class="actions">${btn('Hann naa PAGAL😜 ♡','nav(1)')}</div>`;
+ } else if(p.kind==='love'){
+ s=`<div class="sun">💗🌻</div><div class="kicker">${p.kicker}</div><h1>WAITTT, ONE MORE THINGGG!</h1><h2>Do you love mee?Hehe yk naww meko kitti zada reassurance choiye hoti hai😭🌻💓</h2><p class="center">You better say it with your poora softy sa hearttt 😭</p><div class="actions">${btn('YESS I LOVE YOUUU MERA BETAA 😭💗','loveClicked()')}</div>`;
+ } else if(p.kind==='photos'){
+ s=`<div class="kicker">${p.kicker}</div><h2>Little pieces of us ♡</h2><p class="center">Four little pieces of us, saved here forever.HEHE YEH SAB HUM YAALE OR SHAHZAIN KO DEKHAIN GAY😭💗 ♡</p><div class="grid">${memories.map((m,i)=>`<article class="memory"><img src="${MEDIA.photos[i]}" alt="Our memory ${i+1}" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>🌻📸</div>'"><h3 contenteditable="true">${m[0]}</h3><p contenteditable="true">${m[1]}</p></article>`).join('')}</div><div class="actions">${btn('There’s something else for you... ♡','nav(3)')}</div>`;
+ } else if(p.kind==='gateway'){
+ s=`<div class="sun">🎀</div><div class="kicker">${p.kicker}</div><h1>Fall in Love With Me More 💗</h1><p class="center">Hehehe, you didn't think that was everything, did you? I saved two more little moments for you.</p><div class="actions">${btn('OPEN MY VIDEO SURPRISES 🌷','nav(4)')}</div>`;
+ } else if(p.kind==='video1'||p.kind==='video2'){
+ let ix=p.kind==='video1'?0:1;
+ s=`<div class="kicker">${p.kicker}</div><h2>${ix===0?'A moment I want us  the ZUFA to relive ♡':'Another little piece of ZUFAAA ♡'}</h2><div class="video-frame"><video controls playsinline preload="metadata" src="${MEDIA.videos[ix]}" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>🎬🌻</div>'"></video></div><div class="note"><h3 contenteditable="true">Remember when... ${ix===0?'💗':'🌻'}</h3><p contenteditable="true">${ix===0?'We are trying to take a video but dumb me cant even record a video hehe Idk naww hehe AP hoo sab kuch theek krney k liye meriii meri har cheez ap theek karo gi na?? meri pyaari betii meri pyarii si jaan Meraaa cutu babyy I love you mostttttt jaaanu💗💗😭.':'hehe You used to manaing me like thiss Likeee main isko itni baardekhtaa hoon k like hehe mee ohh meko mana rahi ho hehe Do I matter tthis much to you🥺like I love YOu so muchhh mek oheheh aesey he manaya karoo mainn jab bhi naraz hua karoon naa bohot jadaa pyar sheyy most of the time main sirf pyariii k liye narazgi ka natak karta hoon k meko pyaaar shey bolo meraa bachaa kya ho gayaa aoo na achaa naa meray pash aoo heheh aesey eeeeeeeeeee 😭😭😭😭🥺 pagal hoon na main thora??? Thoray sey zadaa?'}</p></div><div class="actions">${btn(ix===0?'ONE MORE MEMORY  BABYYYY HEHE ♡':'I HAVE ONE LAST THING MERI BETI K LIYEE 💗',ix===0?'nav(5)':'nav(6)')}</div>`;
+ } else if(p.kind==='letter'){
+ s=`<div class="sun">💌🌻</div><div class="kicker">${p.kicker}</div><h1>To my favorite girl</h1><div class="note"><p contenteditable="true">My JAAANUESSTTT JOJOOOO🥺🥺💗💗🌻,\n\n I dont where to start butt ik things have beenntough lately likee meko nahi samjh araha main apney ap ko kesey sambhalooon Like I have only youu jis k passs main har tareekay sey act kar sakta hoon kiyna bhi scrambled hoon ik ap meko samkh lo gi likin Ig kuch dino so humariii DAAL CHAWAL energy ded hui vi hai😭😭 We havee to awake ourrrrr that daal chawal relationship bonddddddd likeee thee superchargerrr dhishhhhhh supercharger sey yaad ayaa mekooo diecast car choiyeee toy waliii Haww hayee 😭😭😭😭😭☹️☹️☹️khair ajeeb kya likh raha hoon.khair meko pataaa hai meri bawli billi meko samjh ley gi😭😭 I LOVEEE YOUU ALOTTT MERIII PYARRII BETIIII💗💗😭😭💕🫶🏻💞 apko pataaa hai main kitnaa zada overthink karney laga hoon k meko chakkar atay rehtay hain us din apney poocha bhi tha itney chakkar kyun aatay hain😭 iss liye aaty hain mtlb itna zada barh gaya hai meray dimagh ka yeh sab ik main apkay loye perfect nhi hoon likin Daaaal chawalll is comfortttt heheehe toh main chawall pheeka pheeka you daaaal ummm spicyyy😋😋I wish I could put into words just how much you mean to me. You are not just someone I love; you are someone whose little habits, silly moments, smile, voice, and presence have found a special place in my heart. Even the simplest things can remind me of you, and sometimes I catch myself smiling because a memory of us just popped into my head.\n\nI know that love isn't only about the easy days. Sometimes we misunderstand each other, sometimes feelings get hurt, and sometimes one of us gets narazzz. But I don't want a difficult moment to make us forget all the reasons we care. I want us to keep choosing kindness, patience, honesty, and each other. I want to understand you better, listen instead of assuming, and make sure you feel appreciated—not just through a website, but in the little things I do every day.\n\nI miss the feeling of being close, laughing over silly things, and making memories that belong only to us. I don't expect us to be perfect. I just hope we keep trying, keep talking, and keep finding our way back to the warmth that brought us together.\n\nIf I could ask for one thing, it would be more time with you: more ordinary days, more ridiculous jokes, more hugs, more sunflowers, more adventures, and more memories that we'll look back on and say, “remember when?” Hehehe or betaa there is no chance of you to run from me kyun k tumko pata hai you cant run meri pyaaari beti thaaak jaati hai naw😭☹️ I LOVEE EVERYTHINGGG ABOUT YOU MU LOVE💕🫶🏻💗😭 orr hannn bhaee koi nahi ho rahi k nahi theek karna betaa jotni baar bhi hoga foran foraan foraaaan manaa lena meko😛💗😋 chota hoon naw🥺 apka chota saa betaa hoon na??🥺 phir meko ittaa ghussa noi kiya karoo naa mera dil bohot chotu shaa hai apko pata hai main itta sensitive hoon or apney mekey upar itta ghussa kiya 😭🥺 likin koi haat noi meko pataaa hai ap bhii thak gayi thii meri fazool harkaton sye kbhi kbhi main bhi thak jata hoon apnay ap sey kabhi kabhi nahi mostly thak jata hoon phir yaad ataaa hai k nahi meray pashhh ittti pyarrii siii gurrlll haiii tohhhhh meko mehnat karni haiii hai orr iskoo issss duniya ki saaaari khushiyaan deni haiin orrrr Sath sath Yalle or Shahzain ko bhi. Mtlb meko itni yaad arahi hai apki😭🫶🏻 har cheezzz k kesey btaoon har cheez theee notiii tokzz of ourss the seeriyon k peechay walay makeouts the first lift wala hugg the first time after relation coaching main tum meko dekh k jesey ghoom gayin thi woh first time jabbb main ney tumhari waist pey hath rkah k side honay ka kaha tha kyun k larkay atahay thay😭😭💗. BABY WE HAVE TO DO ITTT WVRRY TIMEE THERE IS NO CHANCE TO SAY THAAK GAYI THAAK GAYA KOI NAHI AB BAS JABBB BHI KUCH BHI AESA HO WESEY TOH ALLAH NA KARAY LIKIN AGAR HO TOH MEKO SAB SEY PEHLAY MANAAA LENAAA😭😛💕🫶🏻😋😋😋 toh sabbb happi happi ho jayega meko sorf pyari choiyee meko choiye k mujh sey ap har waqt pyaar sey baatein krti ho hum dono hamesha lovey dovey raheinnhehe😭💗🫶🏻💕 or janu meko ek promise karoooo meko chhor k kahein nahi jao gi naaa?☹️ or kal call pey mujh shey poochna har cheez about moi mind and heart baghair ghussa huay🥺ottay? Meko itta kuch batana hai🥺☹️😭 I wantttt youuuu evry second bashh mekey stah rehna hameshaaaa😭💗🫶🏻 koi poochay bhi toh bol dena usko meray baghair rehna he nahi ataaa hamesha apney pas chupaa k rakh lenaa dupatay main iss liye dupaattay ka bolta hoon paglot💗😋\n\nThank you for being you, my sunshine. This little website is only a small reminder of the love I want to show you in real life, too.\n\nAlways your silyy dumb pagal exhausted ghada jahil man but only yours🥺 ♡</p></div><div class="actions">${btn('ONE LAST QUESTION, MY SUNSHINE... 🌻','nav(7)')}</div>`;
+ } else {
+ s=`<div class="sun">🌻💗🌻</div><div class="kicker">${p.kicker}</div><h1>My sunshineeee...</h1><p class="final-question">Will you be with this silly man even in the hard times and even if he getss narazzz??<br><br>WILL YOU BE MYY MANAA NEY WALII??<br>WILL YOU LUV MEE?? 🥺💗</p><div class="actions" style="min-height:95px;align-items:center">${btn('OF COURSE YOU ARE MY EVRYTHING MEI JAAAN 💗','finalYes()')}<button class="secondary" id="noBtn" onmouseenter="dodgeNo()" ontouchstart="dodgeNo()" onclick="dodgeNo()">NO 😭</button></div><p class="small">P.S. NOOO KAR KDIKHAO AGAR HIMMAT HAII👺 ♡</p>`;
+ }
+ shell(s);
+}
+function loveClicked(){shell(`<div class="sun">😭💗🌻</div><h1>HEHEHE I KNEW ITTT YAYAYYAYAUAYA!!</h1><p class="center">YOU'RE MY EVERYTHING JANUUU I LOVE YOUU MORE THENNN ANYTHING YOU ARWE THE MOST PRECIOUS GEMM JAANU😭!! 🥹🌻</p><div class="actions">${btn('SHOW ME OUR MEMORIES ♡','nav(2)')}</div>`)}
+function dodgeNo(){const b=document.getElementById('noBtn');if(!b)return;const x=(Math.random()*140)-70,y=(Math.random()*70)-35;b.style.transform=`translate(${x}px,${y}px)`}
+function finalYes(){for(let i=0;i<24;i++){setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['💗','🌻','💕','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),6200)},i*100)}shell(`<div class="sun">🌻💗🌻</div><h1>I LOVEEEE YOUUU SO MUCHHH!!</h1><h2>MERI BETIII 😭💗</h2><p class="center">YOU'RE MY FAVORITE HUMANNN. COME HEREEE, BIGGEST HUGGG!!</p><p class="center">Here's to more patience, more laughter, more sunflowers, and a thousand more memories together. ♡</p>`)}
+audio.src = MEDIA.music;
+document.getElementById('musicBtn').addEventListener('click',async()=>{if(audio.paused){try{await audio.play();document.getElementById('musicBtn').textContent='♫ Music: on'}catch(e){document.getElementById('musicBtn').textContent='♫ Tap again for music'}}else{audio.pause();document.getElementById('musicBtn').textContent='♫ Music: off'}});
+render();
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+ADD YOUR MEDIA FILES TO THIS FOLDER
+
+Use these exact filenames (or edit the MEDIA paths near the top of index.html):
+
+PHOTOS
+- photo1.jpg
+- photo2.jpg
+- photo3.jpg
+- photo4.jpg
+
+VIDEOS
+- video1.mp4
+- video2.mp4
+
+BACKGROUND MUSIC
+- background.mp3
+
+You can use .png/.webp for photos or .webm/.mov for videos, but then update
+the matching filename/path in the MEDIA object in index.html.
+
+Keep the assets folder inside the website folder. Vercel will host these files
+along with index.html. The media must be included in the deployed project;
+choosing files on your own computer at runtime will not make them appear
+for someone opening the public Vercel link.
